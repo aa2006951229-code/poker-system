@@ -1,11 +1,39 @@
 from flask import Flask, render_template, request, redirect
+from flask import Response
 from flask_sqlalchemy import SQLAlchemy
 from dotenv import load_dotenv
+from hmac import compare_digest
 import os
 
 load_dotenv()
 
 app = Flask(__name__)
+
+
+@app.before_request
+def require_login():
+    username = os.getenv("SITE_USERNAME")
+    password = os.getenv("SITE_PASSWORD")
+
+    if not username or not password:
+        if os.getenv("RENDER"):
+            return "Login configuration missing", 503
+        return None
+
+    auth = request.authorization
+
+    if auth and compare_digest(
+        (auth.username or "").encode(), username.encode()
+    ) and compare_digest(
+        (auth.password or "").encode(), password.encode()
+    ):
+        return None
+
+    return Response(
+        "Login required",
+        401,
+        {"WWW-Authenticate": 'Basic realm="Poker System"'}
+    )
 
 # Supabase PostgreSQL 連線設定
 database_url = os.environ["DATABASE_URL"].replace(
