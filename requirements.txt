@@ -1,4 +1,6 @@
 Flask
 Flask-SQLAlchemy
-PyMySQL
+SQLAlchemy
+psycopg2-binary
+python-dotenv
 gunicorn

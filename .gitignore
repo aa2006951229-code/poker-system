@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+app_backup.py
+test_db.py
+.venv/
+venv/

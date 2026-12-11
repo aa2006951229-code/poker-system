@@ -1,17 +1,28 @@
-from flask import Flask, render_template,request, redirect
+from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
 app = Flask(__name__)
 
-
-# Azure MySQL 連線設定
-app.config['SQLALCHEMY_DATABASE_URI'] = (
-    "mysql+pymysql://adminuser:Poker123456@pokerdb2026.mysql.database.azure.com/poker_course"
+# Supabase PostgreSQL 連線設定
+database_url = os.environ["DATABASE_URL"].replace(
+    "postgresql://", "postgresql+psycopg2://", 1
 )
 
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True,
+    "connect_args": {
+        "sslmode": "require",
+        "connect_timeout": 10
+    }
+}
 
 db = SQLAlchemy(app)
 
@@ -204,9 +215,11 @@ def edit_hand(id):
 
         hand.blind_level = request.form["blind_level"]
 
-        hand.pot_amount = request.form["pot_amount"]
+        pot = request.form.get("pot_amount", "").strip()
+        winner = request.form.get("winner_id", "").strip()
 
-        hand.winner_id = request.form["winner_id"]
+        hand.pot_amount = int(pot) if pot not in ("", "None") else None
+        hand.winner_id = int(winner) if winner not in ("", "None") else None
 
 
         db.session.commit()
@@ -333,5 +346,5 @@ def ev():
     return render_template("ev.html", result=result)
 
 if __name__ == "__main__":
-
-    app.run(debug=True)
+    print("我是新的 app.py")
+    app.run(host="0.0.0.0", port=5000)

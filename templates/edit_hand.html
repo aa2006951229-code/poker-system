@@ -10,9 +10,7 @@
 
 <input 
 name="tournament_id"
-value="{{hand.tournament_id}}"
->
-
+value="{{ hand.tournament_id }}"
 
 <br><br>
 
@@ -32,8 +30,7 @@ value="{{hand.blind_level}}"
 
 <input 
 name="pot_amount"
-value="{{hand.pot_amount}}"
->
+value="{{ hand.pot_amount if hand.pot_amount is not none else '' }}"
 
 
 <br><br>
@@ -43,7 +40,8 @@ value="{{hand.pot_amount}}"
 
 <input 
 name="winner_id"
-value="{{hand.winner_id}}"
+value="{{ hand.winner_id if hand.winner_id is not none else '' }}"
+>
 >
 
 
