@@ -1,0 +1,56 @@
+<aside class="sidebar">
+
+    <div class="brand">♠ POKER</div>
+
+    <div class="brand-subtitle">
+        ANALYTICS PRO
+    </div>
+
+    <div class="nav-label">
+        WORKSPACE
+    </div>
+
+    <a href="/"
+       class="nav-link {{ 'active' if request.path == '/' else '' }}">
+        <i class="bi bi-grid-1x2"></i>
+        系統總覽
+    </a>
+
+    <a href="/players"
+       class="nav-link {{ 'active' if request.path in ['/players', '/add_player'] or request.path.startswith('/edit_player/') else '' }}">
+        <i class="bi bi-people"></i>
+        玩家資料管理
+    </a>
+
+    <a href="/hands"
+       class="nav-link {{ 'active' if request.path in ['/hands', '/add_hand'] or request.path.startswith('/edit_hand/') else '' }}">
+        <i class="bi bi-stack"></i>
+        牌局紀錄管理
+    </a>
+
+    <a href="/player_hands"
+       class="nav-link {{ 'active' if request.path in ['/player_hands', '/add_player_hand'] or request.path.startswith('/edit_player_hand/') else '' }}">
+        <i class="bi bi-person-check"></i>
+        牌局參與玩家
+    </a>
+
+    <a href="/actions"
+       class="nav-link {{ 'active' if request.path in ['/actions', '/add_action'] or request.path.startswith('/edit_action/') else '' }}">
+        <i class="bi bi-activity"></i>
+        玩家行動紀錄
+    </a>
+
+    <a href="/ev"
+       class="nav-link {{ 'active' if request.path == '/ev' else '' }}">
+        <i class="bi bi-graph-up-arrow"></i>
+        EV 期望值分析
+    </a>
+
+    <div class="sidebar-bottom">
+        <i class="bi bi-database"></i>
+        Cloud Database
+        <br>
+        <small>Powered by Supabase</small>
+    </div>
+
+</aside>

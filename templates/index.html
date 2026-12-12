@@ -22,56 +22,9 @@
 <body>
 
     <!-- 左側導覽列 -->
-    <aside class="sidebar">
+    
 
-        <div class="brand">♠ POKER</div>
-
-        <div class="brand-subtitle">
-            ANALYTICS PRO
-        </div>
-
-        <div class="nav-label">
-            WORKSPACE
-        </div>
-
-        <a href="/" class="nav-link active">
-            <i class="bi bi-grid-1x2"></i>
-            系統總覽
-        </a>
-
-        <a href="/players" class="nav-link">
-            <i class="bi bi-people"></i>
-            玩家資料管理
-        </a>
-
-        <a href="/hands" class="nav-link">
-            <i class="bi bi-stack"></i>
-            牌局紀錄管理
-        </a>
-
-        <a href="/player_hands">class="nav-link">
-            <i class="bi bi-person-check"></i>
-            牌局參與玩家
-        </a>
-
-        <a href="/actions" class="nav-link">
-            <i class="bi bi-activity"></i>
-            玩家行動紀錄
-        </a>
-
-        <a href="/ev" class="nav-link">
-            <i class="bi bi-graph-up-arrow"></i>
-            EV 期望值分析
-        </a>
-
-        <div class="sidebar-bottom">
-            <i class="bi bi-database"></i>
-            Cloud Database
-            <br>
-            <small>Powered by Supabase</small>
-        </div>
-
-    </aside>
+    {% include 'sidebar.html' %}
 
 
     <!-- 主要內容 -->
