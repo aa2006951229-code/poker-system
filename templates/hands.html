@@ -1,90 +1,680 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 
 <head>
-<title>牌局資料</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>牌局管理 | POKER ANALYTICS PRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        .hand-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .hand-panel {
+            background: #151e18;
+            border: 1px solid #303e33;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #101813;
+            border: 1px solid #354638;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 20px 0;
+        }
+
+        .search-box i {
+            color: #dfbd72;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f4e6c9;
+            font-size: 15px;
+            padding: 5px;
+            margin: 0;
+        }
+
+        .search-box input::placeholder {
+            color: #8b9b91;
+        }
+
+        .search-box:focus-within {
+            border-color: #dfbd72;
+        }
+
+        .hand-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .hand-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hand-table th {
+            color: #dfbd72;
+            text-align: left;
+            padding: 18px 15px;
+            border-bottom: 1px solid #354638;
+            white-space: nowrap;
+        }
+
+        .hand-table td {
+            color: #f4e6c9;
+            padding: 20px 15px;
+            border-bottom: 1px solid #303e33;
+            white-space: nowrap;
+        }
+
+        .hand-table tbody tr:hover {
+            background: #1c2b21;
+        }
+
+        .hand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #30372a;
+            color: #dfbd72;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .blind-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #30372a;
+            color: #dfbd72;
+            border: 1px solid #625735;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .pot-value {
+            color: #dfbd72;
+            font-weight: 600;
+        }
+
+        .winner-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #1c3528;
+            border: 1px solid #355d46;
+            border-radius: 8px;
+            color: #65b88d;
+            font-size: 13px;
+        }
+
+        .hand-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hand-edit,
+        .hand-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .hand-edit {
+            background: #393725;
+            color: #dfbd72;
+            border: 1px solid #625735;
+        }
+
+        .hand-edit:hover {
+            background: #dfbd72;
+            color: #101813;
+        }
+
+        .hand-delete {
+            background: #392323;
+            color: #ed9292;
+            border: 1px solid #643737;
+        }
+
+        .hand-delete:hover {
+            background: #a84040;
+            color: white;
+        }
+
+        .hand-empty {
+            text-align: center;
+            color: #8b9b91;
+            padding: 40px;
+        }
+
+        .hand-count-text {
+            color: #8b9b91;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+
+            .hand-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .hand-panel {
+                padding: 16px;
+            }
+
+            .hand-table th,
+            .hand-table td {
+                padding: 14px 10px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-<h1>牌局列表</h1>
+    <!-- 左側導覽列 -->
+
+    <aside class="sidebar">
+
+        <div class="brand">♠ POKER</div>
+
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-label">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="nav-link">
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+        </a>
+
+        <a href="/players" class="nav-link">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
+
+        <a href="/hands" class="nav-link active">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
+
+        <a href="/actions" class="nav-link">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
+
+        <a href="/ev" class="nav-link">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <i class="bi bi-database"></i>
+            Cloud Database
+
+            <br>
+
+            <small>Powered by Supabase</small>
+
+        </div>
+
+    </aside>
 
 
-<a href="/add_hand">
-➕ 新增牌局
-</a>
+    <!-- 主要內容 -->
 
-<br><br>
+    <main class="main-content">
 
+        <div class="topbar">
 
-<table border="1">
+            <span>WORKSPACE / HAND MANAGEMENT</span>
 
-<tr>
-<th>牌局ID</th>
-<th>比賽ID</th>
-<th>盲注</th>
-<th>底池</th>
-<th>勝利玩家</th>
-<th>操作</th>
-</tr>
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+        </div>
 
 
-{% for h in hands %}
+        <!-- 牌局主視覺 -->
 
-<tr>
+        <section class="hero">
 
-<td>
-{{h.hand_id}}
-</td>
+            <div>
 
-<td>
-{{h.tournament_id}}
-</td>
+                <div class="hero-label">
+                    HAND MANAGEMENT
+                </div>
 
-<td>
-{{h.blind_level}}
-</td>
+                <h1>牌局紀錄管理中心</h1>
 
-<td>
-{{h.pot_amount}}
-</td>
+                <p>
+                    掌握每一場牌局，建立完整的歷史紀錄。
+                </p>
 
-<td>
-{{h.winner_id}}
-</td>
+                <p>
+                    管理比賽資訊、盲注、底池金額及勝利玩家。
+                </p>
 
+                <a href="/add_hand" class="btn">
 
-<td>
+                    <i class="bi bi-plus-circle"></i>
+                    新增牌局
 
-<a href="/edit_hand/{{h.hand_id}}">
-修改
-</a>
+                </a>
 
+            </div>
 
-<a 
-href="/delete_hand/{{h.hand_id}}"
-onclick="return confirm('確定刪除此牌局嗎？')">
-刪除
-</a>
+            <div style="font-size:85px;color:#dfbd72;">
 
+                <i class="bi bi-suit-spade-fill"></i>
 
-</td>
+            </div>
+
+        </section>
 
 
-</tr>
+        <!-- 計算統計數據 -->
 
-{% endfor %}
+        {% set total_hands = hands | length %}
+
+        {% set ns = namespace(total_pot=0) %}
+
+        {% for h in hands %}
+
+            {% set ns.total_pot =
+                ns.total_pot + (h.pot_amount | float) %}
+
+        {% endfor %}
 
 
-</table>
+        <!-- 統計卡片 -->
+
+        <section class="hand-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-stack"></i>
+                </div>
+
+                <div class="stat-label">
+                    牌局總數
+                </div>
+
+                <div class="stat-value">
+                    {{ total_hands }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-coin"></i>
+                </div>
+
+                <div class="stat-label">
+                    底池總金額
+                </div>
+
+                <div class="stat-value"
+                     style="color:#dfbd72;">
+
+                    {{ "{:,.2f}".format(ns.total_pot) }}
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+                <div class="stat-label">
+                    平均底池金額
+                </div>
+
+                <div class="stat-value">
+
+                    {% if total_hands > 0 %}
+
+                        {{ "{:,.2f}".format(
+                            ns.total_pot / total_hands
+                        ) }}
+
+                    {% else %}
+
+                        0.00
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
 
 
-<br>
+        <!-- 牌局資料列表 -->
 
-<a href="/">
-回首頁
-</a>
+        <section class="hand-panel">
 
+            <div class="chart-header">
+
+                <h2>
+
+                    <i class="bi bi-clock-history"></i>
+                    歷史牌局紀錄
+
+                </h2>
+
+                <span>HAND DATABASE</span>
+
+            </div>
+
+
+            <!-- 即時搜尋 -->
+
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="handSearch"
+                       aria-label="搜尋牌局"
+                       placeholder="搜尋牌局 ID、比賽、盲注、底池或玩家..."
+                       oninput="searchHands()">
+
+            </div>
+
+
+            <!-- 牌局資料表 -->
+
+            <div class="hand-table-wrapper">
+
+                <table class="hand-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>牌局 ID</th>
+
+                            <th>比賽 ID</th>
+
+                            <th>盲注</th>
+
+                            <th>底池金額</th>
+
+                            <th>勝利玩家</th>
+
+                            <th>操作</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="handTableBody">
+
+                        {% for h in hands %}
+
+                        <tr class="hand-row">
+
+                            <td class="searchable">
+
+                                <span class="hand-icon">
+
+                                    <i class="bi bi-suit-spade-fill"></i>
+
+                                </span>
+
+                                #{{ h.hand_id }}
+
+                            </td>
+
+                            <td class="searchable">
+
+                                #{{ h.tournament_id }}
+
+                            </td>
+
+                            <td class="searchable">
+
+                                <span class="blind-tag">
+
+                                    {{ h.blind_level }}
+
+                                </span>
+
+                            </td>
+
+                            <td class="searchable">
+
+                                <span class="pot-value">
+
+                                    {% if h.pot_amount is not none %}
+
+                                        {{ "{:,.2f}".format(
+                                            h.pot_amount | float
+                                        ) }}
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+                            <td class="searchable">
+
+                                {% if h.winner_id is not none %}
+
+                                <span class="winner-tag">
+
+                                    <i class="bi bi-trophy"></i>
+
+                                    #{{ h.winner_id }}
+
+                                </span>
+
+                                {% else %}
+
+                                    尚未設定
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <div class="hand-actions">
+
+                                    <a href="/edit_hand/{{ h.hand_id }}"
+                                       class="hand-edit">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        修改
+
+                                    </a>
+
+                                    <a href="/delete_hand/{{ h.hand_id }}"
+                                       class="hand-delete"
+                                       onclick="return confirm('確定要刪除這筆牌局紀錄嗎？');">
+
+                                        <i class="bi bi-trash"></i>
+                                        刪除
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- 無資料提示 -->
+
+            <div id="emptyMessage"
+                 class="hand-empty"
+                 hidden>
+
+                <i class="bi bi-search"
+                   style="font-size:35px;color:#dfbd72;">
+                </i>
+
+                <p>沒有符合條件的牌局紀錄</p>
+
+            </div>
+
+
+            <!-- 顯示資料筆數 -->
+
+            <div class="hand-count-text">
+
+                顯示
+
+                <span id="visibleCount">
+                    {{ total_hands }}
+                </span>
+
+                筆牌局資料，共
+
+                {{ total_hands }}
+
+                筆紀錄
+
+            </div>
+
+        </section>
+
+
+        <!-- 頁尾 -->
+
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
+
+
+    <!-- 即時搜尋功能 -->
+
+    <script>
+
+        function searchHands() {
+
+            const keyword = document
+                .getElementById("handSearch")
+                .value
+                .trim()
+                .toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#handTableBody .hand-row"
+            );
+
+            let visibleCount = 0;
+
+            rows.forEach(function(row) {
+
+                const cells = row.querySelectorAll(
+                    ".searchable"
+                );
+
+                const content = Array.from(cells)
+                    .map(cell => cell.textContent)
+                    .join(" ")
+                    .toLowerCase();
+
+                const matched = content.includes(keyword);
+
+                row.style.display = matched ? "" : "none";
+
+                if (matched) {
+                    visibleCount++;
+                }
+
+            });
+
+            document.getElementById(
+                "visibleCount"
+            ).textContent = visibleCount;
+
+            document.getElementById(
+                "emptyMessage"
+            ).hidden = visibleCount !== 0;
+
+        }
+
+        searchHands();
+
+    </script>
 
 </body>
 

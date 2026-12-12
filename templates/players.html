@@ -1,81 +1,591 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 
 <head>
-<title>玩家資料</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>玩家管理 | POKER ANALYTICS PRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .player-panel {
+            background: #151e18;
+            border: 1px solid #303e33;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #101813;
+            border: 1px solid #354638;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 20px 0;
+        }
+
+        .search-box i {
+            color: #dfbd72;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f4e6c9;
+            font-size: 15px;
+            padding: 5px;
+            margin: 0;
+        }
+
+        .search-box:focus-within {
+            border-color: #dfbd72;
+        }
+
+        .search-box input::placeholder {
+            color: #8b9b91;
+        }
+
+        .player-table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .player-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .player-table th {
+            color: #dfbd72;
+            text-align: left;
+            padding: 18px 15px;
+            border-bottom: 1px solid #354638;
+            white-space: nowrap;
+        }
+
+        .player-table td {
+            color: #f4e6c9;
+            padding: 20px 15px;
+            border-bottom: 1px solid #303e33;
+            white-space: nowrap;
+        }
+
+        .player-table tbody tr:hover {
+            background: #1c2b21;
+        }
+
+        .player-avatar {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            background: #30372a;
+            color: #dfbd72;
+            border-radius: 12px;
+            margin-right: 12px;
+            font-size: 19px;
+            vertical-align: middle;
+        }
+
+        .country-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            border: 1px solid #354638;
+            border-radius: 8px;
+            background: #19271e;
+            color: #a5c5af;
+            font-size: 13px;
+        }
+
+        .player-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-edit,
+        .player-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .player-edit {
+            background: #393725;
+            color: #dfbd72;
+            border: 1px solid #625735;
+        }
+
+        .player-edit:hover {
+            background: #dfbd72;
+            color: #101813;
+        }
+
+        .player-delete {
+            background: #392323;
+            color: #ed9292;
+            border: 1px solid #643737;
+        }
+
+        .player-delete:hover {
+            background: #a84040;
+            color: white;
+        }
+
+        .player-empty {
+            text-align: center;
+            color: #8b9b91;
+            padding: 40px;
+        }
+
+        .player-count-text {
+            color: #8b9b91;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+
+            .player-stats {
+                gap: 12px;
+            }
+
+            .player-panel {
+                padding: 16px;
+            }
+
+            .player-table th,
+            .player-table td {
+                padding: 14px 10px;
+            }
+
+            .player-avatar {
+                width: 32px;
+                height: 32px;
+                margin-right: 8px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 
 <body>
 
-<h1>玩家列表</h1>
+    <!-- 左側導覽列 -->
+
+    <aside class="sidebar">
+
+        <div class="brand">♠ POKER</div>
+
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-label">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="nav-link">
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+        </a>
+
+        <a href="/players" class="nav-link active">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
+
+        <a href="/hands" class="nav-link">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
+
+        <a href="/actions" class="nav-link">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
+
+        <a href="/ev" class="nav-link">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <i class="bi bi-database"></i>
+            Cloud Database
+
+            <br>
+
+            <small>Powered by Supabase</small>
+
+        </div>
+
+    </aside>
 
 
-<a href="/add_player">
-➕ 新增玩家
-</a>
+    <!-- 主要內容 -->
 
-<br><br>
+    <main class="main-content">
 
+        <div class="topbar">
 
-<table border="1">
+            <span>WORKSPACE / PLAYER MANAGEMENT</span>
 
-<tr>
-<th>ID</th>
-<th>玩家名稱</th>
-<th>國家</th>
-<th>操作</th>
-</tr>
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+        </div>
 
 
-{% for p in players %}
+        <!-- 玩家管理主視覺 -->
 
-<tr>
+        <section class="hero">
 
-<td>
-{{p.player_id}}
-</td>
+            <div>
 
+                <div class="hero-label">
+                    PLAYER MANAGEMENT
+                </div>
 
-<td>
-{{p.player_name}}
-</td>
+                <h1>玩家資料管理中心</h1>
 
+                <p>
+                    集中管理玩家資訊，建立完整的撲克資料庫。
+                </p>
 
-<td>
-{{p.country}}
-</td>
+                <p>
+                    新增、搜尋、修改及管理玩家基本資料。
+                </p>
 
+                <a href="/add_player" class="btn">
 
-<td>
+                    <i class="bi bi-person-plus"></i>
+                    新增玩家
 
-<a href="/edit_player/{{p.player_id}}">
-修改
-</a>
+                </a>
 
+            </div>
 
-<a href="/delete_player/{{p.player_id}}">
-刪除
-</a>
+            <div style="font-size:80px;color:#dfbd72;">
 
+                <i class="bi bi-people"></i>
 
-</td>
+            </div>
 
-
-</tr>
-
-{% endfor %}
-
-
-</table>
+        </section>
 
 
-<br>
+        <!-- 統計卡片 -->
 
-<a href="/">
-回首頁
-</a>
+        <section class="player-stats">
 
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="stat-label">
+                    玩家總數
+                </div>
+
+                <div class="stat-value">
+                    {{ players | length }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-globe2"></i>
+                </div>
+
+                <div class="stat-label">
+                    國家數量
+                </div>
+
+                <div class="stat-value">
+
+                    {{ players
+                        | map(attribute='country')
+                        | select
+                        | unique
+                        | list
+                        | length }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 玩家資料列表 -->
+
+        <section class="player-panel">
+
+            <div class="chart-header">
+
+                <h2>
+
+                    <i class="bi bi-person-lines-fill"></i>
+                    玩家資料列表
+
+                </h2>
+
+                <span>PLAYER DATABASE</span>
+
+            </div>
+
+
+            <!-- 即時搜尋 -->
+
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="playerSearch"
+                       aria-label="搜尋玩家"
+                       placeholder="搜尋玩家名稱、國家或 ID..."
+                       oninput="searchPlayers()">
+
+            </div>
+
+
+            <!-- 玩家資料表 -->
+
+            <div class="player-table-wrapper">
+
+                <table class="player-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>玩家名稱</th>
+
+                            <th>國家</th>
+
+                            <th>操作</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="playerTableBody">
+
+                        {% for p in players %}
+
+                        <tr class="player-row">
+
+                            <td class="searchable">
+
+                                #{{ p.player_id }}
+
+                            </td>
+
+                            <td class="searchable">
+
+                                <span class="player-avatar">
+
+                                    <i class="bi bi-person"></i>
+
+                                </span>
+
+                                {{ p.player_name }}
+
+                            </td>
+
+                            <td class="searchable">
+
+                                <span class="country-tag">
+
+                                    <i class="bi bi-globe"></i>
+
+                                    {{ p.country or '未填寫' }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="player-actions">
+
+                                    <a href="/edit_player/{{ p.player_id }}"
+                                       class="player-edit">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        修改
+
+                                    </a>
+
+                                    <a href="/delete_player/{{ p.player_id }}"
+                                       class="player-delete"
+                                       onclick="return confirm('確定要刪除這筆玩家資料嗎？');">
+
+                                        <i class="bi bi-trash"></i>
+                                        刪除
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- 無資料提示 -->
+
+            <div id="emptyMessage"
+                 class="player-empty"
+                 hidden>
+
+                <i class="bi bi-search"
+                   style="font-size:35px;color:#dfbd72;">
+                </i>
+
+                <p>沒有符合條件的玩家資料</p>
+
+            </div>
+
+
+            <!-- 顯示搜尋筆數 -->
+
+            <div class="player-count-text">
+
+                顯示
+
+                <span id="visibleCount">
+                    {{ players | length }}
+                </span>
+
+                筆玩家資料，共
+
+                {{ players | length }}
+
+                筆紀錄
+
+            </div>
+
+        </section>
+
+
+        <!-- 頁尾 -->
+
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
+
+
+    <!-- 即時搜尋程式 -->
+
+    <script>
+
+        function searchPlayers() {
+
+            const keyword = document
+                .getElementById("playerSearch")
+                .value
+                .trim()
+                .toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#playerTableBody .player-row"
+            );
+
+            let visibleCount = 0;
+
+            rows.forEach(function(row) {
+
+                const cells = row.querySelectorAll(
+                    ".searchable"
+                );
+
+                const content = Array.from(cells)
+                    .map(cell => cell.textContent)
+                    .join(" ")
+                    .toLowerCase();
+
+                const matched = content.includes(keyword);
+
+                row.style.display = matched ? "" : "none";
+
+                if (matched) {
+                    visibleCount++;
+                }
+
+            });
+
+            document.getElementById(
+                "visibleCount"
+            ).textContent = visibleCount;
+
+            document.getElementById(
+                "emptyMessage"
+            ).hidden = visibleCount !== 0;
+
+        }
+
+        searchPlayers();
+
+    </script>
 
 </body>
 

@@ -1,61 +1,562 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 
 <head>
-<title>
-新增牌局
-</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>新增牌局 | POKER ANALYTICS PRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        .create-panel {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #151e18;
+            border: 1px solid #354638;
+            border-radius: 20px;
+        }
+
+        .create-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #354638;
+        }
+
+        .create-heading h2 {
+            color: #f4e6c9;
+            margin: 0;
+        }
+
+        .new-tag {
+            background: #1c3528;
+            color: #65b88d;
+            border: 1px solid #355d46;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #dfbd72;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #101813;
+            color: #f4e6c9;
+            border: 1px solid #354638;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+            color-scheme: dark;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #dfbd72;
+            box-shadow: 0 0 0 3px
+                rgba(223, 189, 114, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #708278;
+        }
+
+        .form-group select option {
+            background: #101813;
+            color: #f4e6c9;
+        }
+
+        .form-group small {
+            display: block;
+            color: #8b9b91;
+            margin-top: 9px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            padding-top: 25px;
+            border-top: 1px solid #354638;
+        }
+
+        .save-button {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(
+                135deg,
+                #e6cb8c,
+                #b99a55
+            );
+            border: none;
+            border-radius: 10px;
+            color: #101813;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .cancel-button {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #a4b5a9;
+            background: #101813;
+            border: 1px solid #354638;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .cancel-button:hover {
+            color: #dfbd72;
+            border-color: #dfbd72;
+        }
+
+        .error-message {
+            padding: 16px;
+            margin-bottom: 25px;
+            background: #392323;
+            border: 1px solid #914747;
+            color: #ffaaaa;
+            border-radius: 10px;
+        }
+
+        .info-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            margin-bottom: 25px;
+            background: #172d21;
+            border: 1px solid #355d46;
+            color: #65b88d;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+
+            .create-panel {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 
 <body>
 
+    <!-- 左側導覽列 -->
 
-<h1>
-新增牌局
-</h1>
+    <aside class="sidebar">
+
+        <div class="brand">♠ POKER</div>
+
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-label">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="nav-link">
+
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+
+        </a>
+
+        <a href="/players" class="nav-link">
+
+            <i class="bi bi-people"></i>
+            玩家資料管理
+
+        </a>
+
+        <a href="/hands" class="nav-link active">
+
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+
+        </a>
+
+        <a href="/actions" class="nav-link">
+
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+
+        </a>
+
+        <a href="/ev" class="nav-link">
+
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <i class="bi bi-database"></i>
+            Cloud Database
+
+            <br>
+
+            <small>Powered by Supabase</small>
+
+        </div>
+
+    </aside>
 
 
-<form method="POST">
+    <!-- 主要內容 -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <span>
+                WORKSPACE / HAND MANAGEMENT / CREATE
+            </span>
+
+            <div class="profile-icon">
+
+                <i class="bi bi-person"></i>
+
+            </div>
+
+        </div>
 
 
-比賽ID：
+        <!-- 主視覺 -->
 
-<input name="tournament_id">
+        <section class="hero">
 
-<br><br>
+            <div>
+
+                <div class="hero-label">
+                    CREATE HAND RECORD
+                </div>
+
+                <h1>新增牌局紀錄</h1>
+
+                <p>
+                    建立全新牌局，完整保存比賽資訊。
+                </p>
+
+                <p>
+                    整合比賽、盲注、底池及勝利玩家資料。
+                </p>
+
+                <a href="/hands" class="btn">
+
+                    <i class="bi bi-arrow-left"></i>
+                    返回牌局管理
+
+                </a>
+
+            </div>
+
+            <div style="font-size:80px;color:#dfbd72;">
+
+                <i class="bi bi-suit-spade-fill"></i>
+
+            </div>
+
+        </section>
 
 
-盲注：
+        <!-- 新增表單 -->
 
-<input name="blind_level">
+        <section class="create-panel">
 
-<br><br>
+            <div class="create-heading">
 
+                <h2>
 
-底池：
+                    <i class="bi bi-plus-circle"></i>
+                    建立牌局資料
 
-<input name="pot_amount">
+                </h2>
 
-<br><br>
+                <span class="new-tag">
+                    NEW RECORD
+                </span>
 
-
-勝利玩家ID：
-
-<input name="winner_id">
-
-
-<br><br>
+            </div>
 
 
-<input 
-type="submit"
-value="新增"
->
+            <!-- 錯誤提示 -->
+
+            {% if error %}
+
+                <div class="error-message" role="alert">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
 
 
-</form>
+            <!-- 雲端資料庫提示 -->
 
+            <div class="info-message">
+
+                <i class="bi bi-cloud-check"
+                   style="font-size:24px;">
+                </i>
+
+                <span>
+                    新增成功後，資料將儲存至 Supabase 雲端資料庫。
+                </span>
+
+            </div>
+
+
+            <form method="POST" action="/add_hand">
+
+
+                <!-- 比賽下拉式選單 -->
+
+                <div class="form-group">
+
+                    <label for="tournament_id">
+
+                        <i class="bi bi-trophy"></i>
+                        所屬比賽
+
+                    </label>
+
+                    <select name="tournament_id"
+                            id="tournament_id"
+                            required>
+
+                        <option value="">
+                            請選擇所屬比賽
+                        </option>
+
+                        {% for t in tournaments %}
+
+                            <option
+                                value="{{ t.tournament_id }}"
+                                {% if request.form.get('tournament_id') == (t.tournament_id | string) %}
+                                    selected
+                                {% endif %}>
+
+                                #{{ t.tournament_id }}
+                                — {{ t.tournament_name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small>
+                        自動讀取雲端資料庫中的比賽資料。
+                    </small>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- 盲注 -->
+
+                    <div class="form-group">
+
+                        <label for="blind_level">
+
+                            <i class="bi bi-stack"></i>
+                            盲注
+
+                        </label>
+
+                        <input type="text"
+                               name="blind_level"
+                               id="blind_level"
+                               value="{{ request.form.get('blind_level', '') }}"
+                               placeholder="例如 10/20"
+                               required>
+
+                        <small>
+                            請輸入小盲注及大盲注。
+                        </small>
+
+                    </div>
+
+
+                    <!-- 底池金額 -->
+
+                    <div class="form-group">
+
+                        <label for="pot_amount">
+
+                            <i class="bi bi-coin"></i>
+                            底池金額
+
+                        </label>
+
+                        <input type="number"
+                               name="pot_amount"
+                               id="pot_amount"
+                               min="0"
+                               step="1"
+                               value="{{ request.form.get('pot_amount', '') }}"
+                               placeholder="例如 800"
+                               required>
+
+                        <small>
+                            請輸入大於或等於 0 的整數。
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 勝利玩家下拉式選單 -->
+
+                <div class="form-group">
+
+                    <label for="winner_id">
+
+                        <i class="bi bi-person-check"></i>
+                        勝利玩家
+
+                    </label>
+
+                    <select name="winner_id"
+                            id="winner_id">
+
+                        <option value="">
+                            尚未設定勝利玩家
+                        </option>
+
+                        {% for p in players %}
+
+                            <option
+                                value="{{ p.player_id }}"
+                                {% if request.form.get('winner_id') == (p.player_id | string) %}
+                                    selected
+                                {% endif %}>
+
+                                #{{ p.player_id }}
+                                — {{ p.player_name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small>
+                        請從資料庫現有玩家中選擇。
+                    </small>
+
+                </div>
+
+
+                <!-- 操作按鈕 -->
+
+                <div class="form-buttons">
+
+                    <button type="submit"
+                            class="save-button">
+
+                        <i class="bi bi-plus-circle"></i>
+                        建立牌局
+
+                    </button>
+
+                    <a href="/hands"
+                       class="cancel-button">
+
+                        <i class="bi bi-x-circle"></i>
+                        取消返回
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- 頁尾 -->
+
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
 
 </body>
 

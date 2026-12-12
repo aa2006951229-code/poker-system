@@ -1,0 +1,620 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0c100e;
+    --sidebar: #121b16;
+    --panel: #151e18;
+    --gold: #dfbd72;
+    --gold-light: #f4e6c9;
+    --text: #e8e9e2;
+    --muted: #8b9b91;
+    --border: #303e33;
+    --green: #65b88d;
+    --red: #e36b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', 'Noto Sans TC',
+                 'Microsoft JhengHei', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+h1, h2, h3 {
+    color: var(--gold-light);
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 20px;
+}
+
+/* 左側導覽列 */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.nav-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin: 20px 12px 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #30372a;
+    color: var(--gold);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--gold);
+}
+
+.nav-link i {
+    width: 20px;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* 主要工作區 */
+
+.main-content {
+    margin-left: 250px;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--gold);
+}
+
+/* 首頁主視覺 */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg, #1b392a, #101d16
+    );
+    border: 1px solid #3c5945;
+    border-radius: 22px;
+    padding: 42px;
+    margin-bottom: 28px;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 3vw, 42px);
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #a6b9ac;
+    font-size: 15px;
+}
+
+.hero-art {
+    position: relative;
+    width: 190px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.playing-card {
+    position: absolute;
+    width: 100px;
+    height: 145px;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg, #fff6e0, #d2c29c
+    );
+    color: #17271d;
+    padding: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px #00000050;
+}
+
+.playing-card:first-child {
+    left: 12px;
+    top: 15px;
+    transform: rotate(-18deg);
+}
+
+.playing-card:last-child {
+    left: 78px;
+    top: 10px;
+    transform: rotate(14deg);
+}
+
+.card-suit {
+    display: block;
+    text-align: center;
+    font-size: 55px;
+    margin-top: 4px;
+}
+
+/* 統計卡片 */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-value {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-top: 8px;
+}
+
+/* 數據圖表區 */
+
+.chart-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 28px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chart-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.chart-header span {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* 功能卡片 */
+
+.dashboard,
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card,
+.quick-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.quick-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--text);
+}
+
+.card:hover,
+.quick-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #00000030;
+}
+
+.quick-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #30372a;
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.quick-card h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.quick-card p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.quick-arrow {
+    margin-left: auto;
+    color: var(--gold);
+}
+
+/* 一般頁面 */
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+}
+
+/* 資料表格 */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+}
+
+th {
+    background: #202d24;
+    color: var(--gold);
+    padding: 16px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #202d24;
+}
+
+/* 按鈕 */
+
+.btn,
+button,
+input[type="submit"] {
+    display: inline-block;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(
+        135deg, #dfbd72, #b99a55
+    );
+    color: #101a16;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 4px 15px #dfbd7225;
+}
+
+.btn-add {
+    background: #285e43;
+    color: #b9efd0;
+}
+
+.btn-edit {
+    background: #dfbd72;
+    color: #101a16;
+}
+
+.btn-delete {
+    background: #482525;
+    color: #ff9999;
+}
+
+.btn-back {
+    background: #303e33;
+    color: var(--text);
+}
+
+/* 表單 */
+
+form {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+td form {
+    display: inline-block;
+    margin: 0;
+}
+
+label {
+    display: block;
+    color: var(--gold-light);
+    font-size: 14px;
+    margin: 16px 0 8px;
+}
+
+input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: #0e1711;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 14px;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #dfbd7215;
+}
+
+/* EV 分析 */
+
+.result {
+    background: #1b3024;
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: var(--red);
+}
+
+/* 頁尾 */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 30px 10px;
+}
+
+/* 平板及手機自適應 */
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        padding: 22px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .brand-subtitle {
+        margin-bottom: 10px;
+    }
+
+    .nav-link {
+        padding: 10px;
+        margin-bottom: 3px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .hero {
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .hero-art {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .dashboard,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

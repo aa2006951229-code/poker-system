@@ -1,48 +1,729 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
-    <title>EV分析</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EV 分析 | POKER ANALYTICS PRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <style>
+
+        .ev-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .ev-panel {
+            background: #151e18;
+            border: 1px solid #303e33;
+            border-radius: 18px;
+            padding: 28px;
+            min-width: 0;
+        }
+
+        .ev-panel h2 {
+            color: #dfbd72;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .ev-panel form {
+            margin: 0;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .result-number {
+            font-size: 42px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .result-label {
+            color: #8b9b91;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .result-divider {
+            border: 0;
+            border-top: 1px solid #303e33;
+            margin: 25px 0;
+        }
+
+        .chart-area {
+            position: relative;
+            height: 320px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #8b9b91;
+            padding: 40px 15px;
+        }
+
+        .error-message {
+            background: #482525;
+            color: #ff9999;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .history-panel {
+            background: #151e18;
+            border: 1px solid #303e33;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .history-panel td {
+            white-space: nowrap;
+        }
+
+        .ev-stats {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 768px) {
+
+            .ev-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ev-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ev-panel {
+                padding: 20px;
+            }
+
+            .chart-area {
+                height: 250px;
+            }
+
+            .history-panel {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<h1>EV 計算器</h1>
+    <!-- 左側導覽列 -->
 
-<form method="POST">
+    <aside class="sidebar">
 
-    底池(Pot Size)：<br>
-    <input type="number" name="pot_size" required>
+        <div class="brand">♠ POKER</div>
 
-    <br><br>
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
 
-    跟注金額(Call Amount)：<br>
-    <input type="number" name="call_amount" required>
+        <div class="nav-label">
+            WORKSPACE
+        </div>
 
-    <br><br>
+        <a href="/" class="nav-link">
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+        </a>
 
-    勝率(Equity %)：<br>
-    <input type="number" step="0.01" name="equity" required>
+        <a href="/players" class="nav-link">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
 
-    <br><br>
+        <a href="/hands" class="nav-link">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
 
-    <input type="submit" value="開始計算">
+        <a href="/actions" class="nav-link">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
 
-</form>
+        <a href="/ev" class="nav-link active">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
 
-{% if result %}
+        <div class="sidebar-bottom">
 
-<hr>
+            <i class="bi bi-database"></i>
+            Cloud Database
 
-<h2>計算結果</h2>
+            <br>
 
-<p>Pot Odds：{{ result.pot_odds }} %</p>
+            <small>Powered by Supabase</small>
 
-<p>EV：{{ result.ev }}</p>
+        </div>
 
-{% endif %}
+    </aside>
 
-<br>
 
-<a href="/">回首頁</a>
+    <!-- 主要內容 -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <span>WORKSPACE / EV ANALYTICS</span>
+
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+        </div>
+
+
+        <!-- 頁面標題 -->
+
+        <section class="hero">
+
+            <div>
+
+                <div class="hero-label">
+                    EXPECTED VALUE ANALYTICS
+                </div>
+
+                <h1>EV 期望值分析中心</h1>
+
+                <p>
+                    透過數據分析每一次決策的價值。
+                </p>
+
+                <p>
+                    計算底池賠率、期望值及歷史分析趨勢。
+                </p>
+
+            </div>
+
+            <div style="font-size:75px;color:#dfbd72;">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+
+        </section>
+
+
+        <!-- 錯誤提示 -->
+
+        {% if error %}
+
+        <div class="error-message">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <!-- 計算器與結果 -->
+
+        <section class="ev-grid">
+
+            <div class="ev-panel">
+
+                <h2>
+                    <i class="bi bi-calculator"></i>
+                    期望值計算器
+                </h2>
+
+                <form method="POST"
+                      action="{{ url_for('ev') }}">
+
+                    <label>底池金額 Pot Size</label>
+
+                    <input type="number"
+                           name="pot_size"
+                           min="0"
+                           step="0.01"
+                           placeholder="例如：500"
+                           value="{{ request.form.get('pot_size', '') }}"
+                           required>
+
+                    <label>跟注金額 Call Amount</label>
+
+                    <input type="number"
+                           name="call_amount"
+                           min="0"
+                           step="0.01"
+                           placeholder="例如：100"
+                           value="{{ request.form.get('call_amount', '') }}"
+                           required>
+
+                    <label>勝率 Equity (%)</label>
+
+                    <input type="number"
+                           name="equity"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           placeholder="例如：40"
+                           value="{{ request.form.get('equity', '') }}"
+                           required>
+
+                    <button type="submit"
+                            class="calculate-btn">
+
+                        <i class="bi bi-lightning-charge"></i>
+                        開始計算 EV
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 計算結果 -->
+
+            <div class="ev-panel">
+
+                <h2>
+                    <i class="bi bi-bar-chart"></i>
+                    分析結果
+                </h2>
+
+                {% if result %}
+
+                <div class="result-label">
+                    POT ODDS / 底池賠率
+                </div>
+
+                <div class="result-number"
+                     style="color:#dfbd72;">
+
+                    {{ "%.2f"|format(result.pot_odds) }}%
+
+                </div>
+
+                <hr class="result-divider">
+
+                <div class="result-label">
+                    EXPECTED VALUE / 期望值
+                </div>
+
+                <div class="result-number
+                    {{ 'positive' if result.ev > 0 else
+                       'negative' if result.ev < 0 else '' }}">
+
+                    {{ "%+.2f"|format(result.ev) }}
+
+                </div>
+
+                {% if result.ev > 0 %}
+
+                <p class="positive">
+                    <i class="bi bi-arrow-up-right"></i>
+                    正期望值
+                </p>
+
+                {% elif result.ev < 0 %}
+
+                <p class="negative">
+                    <i class="bi bi-arrow-down-right"></i>
+                    負期望值
+                </p>
+
+                {% else %}
+
+                <p>損益平衡</p>
+
+                {% endif %}
+
+                <p style="color:#8b9b91;font-size:13px;">
+                    <i class="bi bi-check-circle"></i>
+                    已儲存至雲端資料庫
+                </p>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <i class="bi bi-graph-up"
+                       style="font-size:55px;color:#dfbd72;">
+                    </i>
+
+                    <p>請輸入資料開始分析</p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- 歷史統計卡片 -->
+
+        <section class="stats-grid ev-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+
+                <div class="stat-label">
+                    分析次數
+                </div>
+
+                <div class="stat-value">
+                    {{ ev_count }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+
+                <div class="stat-label">
+                    平均 EV
+                </div>
+
+                <div class="stat-value"
+                     style="color:{{ '#65b88d' if avg_ev > 0 else '#e36b6b' if avg_ev < 0 else '#f4e6c9' }};">
+
+                    {{ "%+.2f"|format(avg_ev) if ev_count else "—" }}
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-arrow-up-circle"></i>
+                </div>
+
+                <div class="stat-label">
+                    最高 EV
+                </div>
+
+                <div class="stat-value">
+
+                    {{ "%+.2f"|format(max_ev) if ev_count else "—" }}
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-arrow-down-circle"></i>
+                </div>
+
+                <div class="stat-label">
+                    最低 EV
+                </div>
+
+                <div class="stat-value">
+
+                    {{ "%+.2f"|format(min_ev) if ev_count else "—" }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EV 趨勢折線圖 -->
+
+        <section class="chart-panel">
+
+            <div class="chart-header">
+
+                <h2>
+                    <i class="bi bi-graph-up-arrow"></i>
+                    EV 歷史趨勢分析
+                </h2>
+
+                <span>EXPECTED VALUE TREND</span>
+
+            </div>
+
+            {% if ev_count > 0 %}
+
+            <div class="chart-area">
+
+                <canvas id="evChart"></canvas>
+
+            </div>
+
+            <p style="color:#8b9b91;font-size:12px;">
+                顯示最近 30 筆分析紀錄
+            </p>
+
+            {% else %}
+
+            <div class="empty-state">
+                目前沒有歷史資料，請先進行 EV 計算。
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- 歷史資料表 -->
+
+        <section class="history-panel">
+
+            <div class="chart-header">
+
+                <h2>
+                    <i class="bi bi-clock-history"></i>
+                    歷史分析紀錄
+                </h2>
+
+                <span>ANALYSIS HISTORY</span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>底池金額</th>
+                            <th>跟注金額</th>
+                            <th>勝率</th>
+                            <th>底池賠率</th>
+                            <th>EV</th>
+                            <th>操作</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in history %}
+
+                        <tr>
+
+                            <td>{{ record.id }}</td>
+
+                            <td>{{ record.pot_size }}</td>
+
+                            <td>{{ record.call_amount }}</td>
+
+                            <td>{{ record.equity }}%</td>
+
+                            <td>{{ record.pot_odds }}%</td>
+
+                            <td class="{{ 'positive' if record.ev > 0 else 'negative' if record.ev < 0 else '' }}">
+
+                                {{ "%+.2f"|format(record.ev) }}
+
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_ev', id=record.id) }}"
+                                      onsubmit="return confirm('確定刪除這筆 EV 紀錄嗎？');">
+
+                                    <button type="submit"
+                                            class="btn-delete">
+
+                                        <i class="bi bi-trash"></i>
+                                        刪除
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7">
+                                目前沒有分析紀錄
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
+
+
+    <!-- Chart.js 動態圖表 -->
+
+    {% if ev_count > 0 %}
+
+    <script>
+
+        const labels = {{ chart_labels | tojson }};
+
+        const values = {{ chart_values | tojson }};
+
+        const ctx = document.getElementById('evChart');
+
+        if (typeof Chart !== 'undefined') {
+
+            const gradient = ctx.getContext('2d')
+                .createLinearGradient(0, 0, 0, 320);
+
+            gradient.addColorStop(0, 'rgba(223,189,114,0.25)');
+
+            gradient.addColorStop(1, 'rgba(223,189,114,0)');
+
+            new Chart(ctx, {
+
+                type: 'line',
+
+                data: {
+
+                    labels: labels.map(id => '#' + id),
+
+                    datasets: [{
+
+                        label: 'EV 期望值',
+
+                        data: values,
+
+                        borderColor: '#dfbd72',
+
+                        backgroundColor: gradient,
+
+                        borderWidth: 3,
+
+                        fill: true,
+
+                        tension: 0.3,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 8,
+
+                        pointBackgroundColor: values.map(
+                            value => value < 0
+                                ? '#e36b6b'
+                                : '#65b88d'
+                        )
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+
+                            labels: {
+                                color: '#dfbd72'
+                            }
+
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            ticks: {
+                                color: '#8b9b91'
+                            },
+
+                            grid: {
+                                color: '#303e33'
+                            }
+
+                        },
+
+                        y: {
+
+                            ticks: {
+                                color: '#8b9b91'
+                            },
+
+                            grid: {
+                                color: '#303e33'
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        } else {
+
+            ctx.parentElement.textContent =
+                '圖表載入失敗，請確認網路連線。';
+
+        }
+
+    </script>
+
+    {% endif %}
 
 </body>
+
 </html>

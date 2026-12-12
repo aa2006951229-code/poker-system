@@ -1,0 +1,54 @@
+<h1>
+修改牌局
+</h1>
+
+
+<form method="POST">
+
+
+比賽ID：
+
+<input 
+name="tournament_id"
+value="{{ hand.tournament_id }}"
+
+<br><br>
+
+
+盲注：
+
+<input 
+name="blind_level"
+value="{{hand.blind_level}}"
+>
+
+
+<br><br>
+
+
+底池：
+
+<input 
+name="pot_amount"
+value="{{ hand.pot_amount if hand.pot_amount is not none else '' }}"
+
+
+<br><br>
+
+
+勝利玩家：
+
+<input 
+name="winner_id"
+value="{{ hand.winner_id if hand.winner_id is not none else '' }}"
+>
+>
+
+
+<br><br>
+
+
+<input type="submit" value="儲存">
+
+
+</form>

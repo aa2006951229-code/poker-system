@@ -1,7 +1,32 @@
+# 環境變數及密碼
 .env
+.env.*
+!.env.example
+
+# Python 暫存檔案
 __pycache__/
 *.pyc
-app_backup.py
-test_db.py
-.venv/
+*.pyo
+
+# 虛擬環境
 venv/
+.venv/
+env/
+
+# VS Code
+.vscode/
+
+# 備份檔案
+*.bak
+*.backup
+app_backup.py
+
+# 測試檔案
+test_db.py
+
+# Log
+*.log
+
+# 系統檔案
+.DS_Store
+Thumbs.db

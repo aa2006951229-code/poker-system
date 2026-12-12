@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>牌局資料</title>
+</head>
+
+<body>
+
+<h1>牌局列表</h1>
+
+
+<a href="/add_hand">
+➕ 新增牌局
+</a>
+
+<br><br>
+
+
+<table border="1">
+
+<tr>
+<th>牌局ID</th>
+<th>比賽ID</th>
+<th>盲注</th>
+<th>底池</th>
+<th>勝利玩家</th>
+<th>操作</th>
+</tr>
+
+
+{% for h in hands %}
+
+<tr>
+
+<td>
+{{h.hand_id}}
+</td>
+
+<td>
+{{h.tournament_id}}
+</td>
+
+<td>
+{{h.blind_level}}
+</td>
+
+<td>
+{{h.pot_amount}}
+</td>
+
+<td>
+{{h.winner_id}}
+</td>
+
+
+<td>
+
+<a href="/edit_hand/{{h.hand_id}}">
+修改
+</a>
+
+
+<a 
+href="/delete_hand/{{h.hand_id}}"
+onclick="return confirm('確定刪除此牌局嗎？')">
+刪除
+</a>
+
+
+</td>
+
+
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+<br>
+
+<a href="/">
+回首頁
+</a>
+
+
+</body>
+
+</html>

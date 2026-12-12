@@ -1,70 +1,1013 @@
-<!DOCTYPE html>
 
-<html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
 
 <head>
-<title>
-新增玩家行動
-</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>新增行動 | POKER ANALYTICS PRO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        .edit-panel {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #151e18;
+            border: 1px solid #354638;
+            border-radius: 20px;
+        }
+
+        .edit-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #354638;
+        }
+
+        .edit-heading h2 {
+            color: #f4e6c9;
+            margin: 0;
+        }
+
+        .record-tag {
+            background: #393522;
+            color: #dfbd72;
+            border: 1px solid #625737;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #dfbd72;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #101813;
+            color: #f4e6c9;
+            border: 1px solid #354638;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+            color-scheme: dark;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #dfbd72;
+            box-shadow: 0 0 0 3px
+                rgba(223,189,114,0.1);
+        }
+
+        .form-group select option {
+            background: #101813;
+            color: #f4e6c9;
+        }
+
+        .form-group select:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-group small {
+            display: block;
+            color: #8b9b91;
+            margin-top: 9px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            padding-top: 25px;
+            border-top: 1px solid #354638;
+        }
+
+        .save-button {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(
+                135deg,
+                #e6cb8c,
+                #b99a55
+            );
+            border: none;
+            border-radius: 10px;
+            color: #101813;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .save-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cancel-button {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #a4b5a9;
+            background: #101813;
+            border: 1px solid #354638;
+            border-radius: 10px;
+        }
+
+        .cancel-button:hover {
+            color: #dfbd72;
+            border-color: #dfbd72;
+        }
+
+        .error-message {
+            padding: 16px;
+            margin-bottom: 25px;
+            background: #392323;
+            border: 1px solid #914747;
+            color: #ffaaaa;
+            border-radius: 10px;
+        }
+
+        .info-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            margin-bottom: 25px;
+            background: #172d21;
+            border: 1px solid #355d46;
+            color: #65b88d;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .player-status {
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #101813;
+            border: 1px solid #354638;
+            color: #8b9b91;
+        }
+
+        .player-status.success {
+            background: #172d21;
+            border-color: #355d46;
+            color: #65b88d;
+        }
+
+        .player-status.warning {
+            background: #302a1c;
+            border-color: #625737;
+            color: #dfbd72;
+        }
+
+        .player-status.error {
+            background: #392323;
+            border-color: #914747;
+            color: #ffaaaa;
+        }
+
+        .participation-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #dfbd72;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .participation-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+
+            .edit-panel {
+                padding: 20px;
+            }
+
+            .edit-heading {
+                flex-wrap: wrap;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 
 <body>
 
+    <!-- 左側導覽列 -->
 
-<h1>
-新增玩家行動
-</h1>
+    <aside class="sidebar">
+
+        <div class="brand">♠ POKER</div>
+
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-label">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="nav-link">
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+        </a>
+
+        <a href="/players" class="nav-link">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
+
+        <a href="/hands" class="nav-link">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
+
+        <a href="/player_hands" class="nav-link">
+            <i class="bi bi-person-check"></i>
+            牌局參與玩家
+        </a>
+
+        <a href="/actions" class="nav-link active">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
+
+        <a href="/ev" class="nav-link">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <i class="bi bi-database"></i>
+            Cloud Database
+
+            <br>
+
+            <small>Powered by Supabase</small>
+
+        </div>
+
+    </aside>
 
 
-<form method="POST">
+    <!-- 主要內容 -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <span>
+                WORKSPACE / ACTION MANAGEMENT / CREATE
+            </span>
+
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+        </div>
 
 
-牌局ID：
+        <!-- 主視覺 -->
 
-<input name="hand_id">
+        <section class="hero">
 
+            <div>
 
-<br><br>
+                <div class="hero-label">
+                    CREATE ACTION RECORD
+                </div>
 
+                <h1>新增玩家行動紀錄</h1>
 
-玩家ID：
+                <p>
+                    記錄每一次行動，掌握每一場牌局。
+                </p>
 
-<input name="player_id">
+                <p>
+                    建立牌局回合、玩家行動及金額紀錄。
+                </p>
 
+                <a href="/actions" class="btn">
 
-<br><br>
+                    <i class="bi bi-arrow-left"></i>
+                    返回行動管理
 
+                </a>
 
-回合：
+            </div>
 
-<input name="round_name">
+            <div style="font-size:80px;color:#dfbd72;">
 
+                <i class="bi bi-clipboard-plus"></i>
 
-<br><br>
+            </div>
 
-
-動作：
-
-<input name="action_type">
-
-
-<br><br>
-
-
-金額：
-
-<input name="amount">
-
-
-<br><br>
+        </section>
 
 
-<input type="submit" value="新增">
+        <!-- 新增表單 -->
+
+        <section class="edit-panel">
+
+            <div class="edit-heading">
+
+                <h2>
+
+                    <i class="bi bi-plus-circle"></i>
+                    建立行動資料
+
+                </h2>
+
+                <span class="record-tag">
+                    NEW RECORD
+                </span>
+
+            </div>
 
 
-</form>
+            <!-- 錯誤提示 -->
 
+            {% if error %}
+
+                <div class="error-message" role="alert">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+
+            {% if not hands or not players %}
+
+                <div class="error-message">
+
+                    請先建立至少一筆牌局及玩家資料，
+                    才能新增行動紀錄。
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- 雲端資料庫提示 -->
+
+            <div class="info-message">
+
+                <i class="bi bi-cloud-check"
+                   style="font-size:24px;">
+                </i>
+
+                <span>
+
+                    新增資料將同步儲存至
+                    Supabase 雲端資料庫。
+
+                </span>
+
+            </div>
+
+
+            <form method="POST"
+                  action="/add_action"
+                  id="actionForm">
+
+
+                <!-- 牌局下拉式選單 -->
+
+                <div class="form-group">
+
+                    <label for="hand_id">
+
+                        <i class="bi bi-stack"></i>
+                        關聯牌局
+
+                    </label>
+
+                    <select name="hand_id"
+                            id="hand_id"
+                            required>
+
+                        <option value="">
+                            請選擇牌局
+                        </option>
+
+                        {% for h in hands %}
+
+                            <option value="{{ h.hand_id }}"
+
+                                {% if request.form.get('hand_id')
+                                    == (h.hand_id | string) %}
+                                    selected
+                                {% endif %}>
+
+                                牌局 #{{ h.hand_id }}
+                                — 盲注 {{ h.blind_level }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small>
+                        選擇牌局後，系統將自動載入參與玩家。
+                    </small>
+
+                </div>
+
+
+                <!-- 玩家下拉式選單 -->
+
+                <div class="form-group">
+
+                    <label for="player_id">
+
+                        <i class="bi bi-person"></i>
+                        行動玩家
+
+                    </label>
+
+                    <select name="player_id"
+                            id="player_id"
+                            required
+                            disabled>
+
+                        <option value="">
+                            請先選擇牌局
+                        </option>
+
+                    </select>
+
+
+                    <div id="playerStatus"
+                         class="player-status"
+                         role="status"
+                         aria-live="polite">
+
+                        請先選擇牌局，
+                        系統將自動查詢參與玩家。
+
+                    </div>
+
+
+                    <a href="/player_hands"
+                       class="participation-link">
+
+                        <i class="bi bi-person-plus"></i>
+                        前往牌局參與玩家管理
+
+                    </a>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- 回合 -->
+
+                    <div class="form-group">
+
+                        <label for="round_name">
+
+                            <i class="bi bi-layers"></i>
+                            牌局回合
+
+                        </label>
+
+                        {% set rounds = [
+                            ('Preflop', '翻牌前'),
+                            ('Flop', '翻牌圈'),
+                            ('Turn', '轉牌圈'),
+                            ('River', '河牌圈')
+                        ] %}
+
+                        <select name="round_name"
+                                id="round_name"
+                                required>
+
+                            <option value="">
+                                請選擇回合
+                            </option>
+
+                            {% for value, label in rounds %}
+
+                                <option value="{{ value }}"
+
+                                    {% if request.form.get('round_name')
+                                        == value %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ value }} — {{ label }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- 行動類型 -->
+
+                    <div class="form-group">
+
+                        <label for="action_type">
+
+                            <i class="bi bi-activity"></i>
+                            行動類型
+
+                        </label>
+
+                        {% set action_types = [
+                            ('Check', '過牌'),
+                            ('Call', '跟注'),
+                            ('Raise', '加注'),
+                            ('Fold', '棄牌'),
+                            ('Bet', '下注'),
+                            ('All-in', '全下')
+                        ] %}
+
+                        <select name="action_type"
+                                id="action_type"
+                                required>
+
+                            <option value="">
+                                請選擇行動
+                            </option>
+
+                            {% for value, label in action_types %}
+
+                                <option value="{{ value }}"
+
+                                    {% if request.form.get('action_type')
+                                        == value %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ value }} — {{ label }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 行動金額 -->
+
+                <div class="form-group">
+
+                    <label for="amount">
+
+                        <i class="bi bi-coin"></i>
+                        行動金額
+
+                    </label>
+
+                    <input type="number"
+                           name="amount"
+                           id="amount"
+                           min="0"
+                           step="0.01"
+                           value="{{ request.form.get('amount', '') }}"
+                           placeholder="請輸入金額"
+                           required>
+
+                    <small>
+                        金額不得小於 0，可輸入至小數點後兩位。
+                    </small>
+
+                </div>
+
+
+                <!-- 操作按鈕 -->
+
+                <div class="form-buttons">
+
+                    <button type="submit"
+                            class="save-button"
+                            id="saveButton"
+                            disabled>
+
+                        <i class="bi bi-plus-circle"></i>
+                        確認新增
+
+                    </button>
+
+                    <a href="/actions"
+                       class="cancel-button">
+
+                        <i class="bi bi-x-circle"></i>
+                        取消返回
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
+
+
+    <!-- 牌局與玩家自動連動 -->
+
+    <script>
+
+        const handSelect = document.getElementById(
+            "hand_id"
+        );
+
+        const playerSelect = document.getElementById(
+            "player_id"
+        );
+
+        const playerStatus = document.getElementById(
+            "playerStatus"
+        );
+
+        const saveButton = document.getElementById(
+            "saveButton"
+        );
+
+        const actionForm = document.getElementById(
+            "actionForm"
+        );
+
+
+        // 保留表單原本選擇的玩家
+
+        const previousPlayer = {{ request.form.get(
+            'player_id', ''
+        ) | tojson }};
+
+
+        // 防止快速切換牌局時載入錯誤資料
+
+        let requestNumber = 0;
+
+        let activeController = null;
+
+
+        // 更新提示訊息
+
+        function updateStatus(message, type = "") {
+
+            playerStatus.textContent = message;
+
+            playerStatus.className =
+                "player-status" + (type ? " " + type : "");
+
+        }
+
+
+        // 更新儲存按鈕狀態
+
+        function updateSaveButton() {
+
+            saveButton.disabled = (
+                !handSelect.value ||
+                !playerSelect.value ||
+                playerSelect.disabled
+            );
+
+        }
+
+
+        // 清除原本的玩家選單
+
+        function resetPlayers(message) {
+
+            playerSelect.replaceChildren(
+                new Option(message, "")
+            );
+
+            playerSelect.disabled = true;
+
+            saveButton.disabled = true;
+
+        }
+
+
+        // 從 API 載入參與玩家
+
+        async function loadPlayers(selectedPlayer = "") {
+
+            const handId = handSelect.value;
+
+            const currentRequest = ++requestNumber;
+
+
+            if (activeController) {
+
+                activeController.abort();
+
+            }
+
+
+            if (!handId) {
+
+                resetPlayers("請先選擇牌局");
+
+                updateStatus(
+                    "請先選擇牌局，系統將自動查詢參與玩家。"
+                );
+
+                return;
+
+            }
+
+
+            resetPlayers("正在載入玩家...");
+
+            updateStatus(
+                "正在查詢 Supabase 雲端資料庫..."
+            );
+
+
+            const controller = new AbortController();
+
+            activeController = controller;
+
+
+            try {
+
+                const response = await fetch(
+                    "/api/hand_players/" +
+                    encodeURIComponent(handId),
+                    {
+                        signal: controller.signal,
+                        cache: "no-store"
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error("玩家資料讀取失敗");
+
+                }
+
+
+                const players = await response.json();
+
+
+                // 忽略已經過期的查詢結果
+
+                if (currentRequest !== requestNumber) {
+
+                    return;
+
+                }
+
+
+                if (!Array.isArray(players)) {
+
+                    throw new Error("玩家資料格式錯誤");
+
+                }
+
+
+                // 沒有參與玩家
+
+                if (players.length === 0) {
+
+                    resetPlayers("此牌局尚無參與玩家");
+
+                    updateStatus(
+                        "此牌局尚未加入任何參與玩家，請先前往牌局參與玩家管理新增資料。",
+                        "warning"
+                    );
+
+                    return;
+
+                }
+
+
+                // 建立玩家下拉選單
+
+                playerSelect.replaceChildren(
+                    new Option("請選擇參與玩家", "")
+                );
+
+
+                players.forEach(function(player) {
+
+                    const option = document.createElement(
+                        "option"
+                    );
+
+                    option.value = String(
+                        player.player_id
+                    );
+
+                    option.textContent =
+                        "#" + player.player_id +
+                        " — " + player.player_name;
+
+                    playerSelect.appendChild(option);
+
+                });
+
+
+                playerSelect.disabled = false;
+
+
+                // 恢復原本選擇的玩家
+
+                if (selectedPlayer) {
+
+                    const exists = players.some(
+                        function(player) {
+
+                            return String(player.player_id)
+                                === String(selectedPlayer);
+
+                        }
+                    );
+
+                    if (exists) {
+
+                        playerSelect.value =
+                            String(selectedPlayer);
+
+                    }
+
+                }
+
+
+                updateStatus(
+                    "已成功載入 " +
+                    players.length +
+                    " 位參與玩家。",
+                    "success"
+                );
+
+
+                updateSaveButton();
+
+
+            } catch (error) {
+
+                if (
+                    error.name === "AbortError" ||
+                    currentRequest !== requestNumber
+                ) {
+
+                    return;
+
+                }
+
+
+                console.error(error);
+
+
+                resetPlayers("玩家資料載入失敗");
+
+                updateStatus(
+                    "無法取得參與玩家資料，請重新選擇牌局或確認伺服器連線。",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // 切換牌局時重新載入玩家
+
+        handSelect.addEventListener(
+            "change",
+            function() {
+
+                loadPlayers();
+
+            }
+        );
+
+
+        // 選擇玩家後啟用儲存按鈕
+
+        playerSelect.addEventListener(
+            "change",
+            updateSaveButton
+        );
+
+
+        // 防止未選擇玩家就送出表單
+
+        actionForm.addEventListener(
+            "submit",
+            function(event) {
+
+                if (
+                    !handSelect.value ||
+                    !playerSelect.value ||
+                    playerSelect.disabled
+                ) {
+
+                    event.preventDefault();
+
+                    alert("請選擇牌局及參與玩家！");
+
+                    return;
+
+                }
+
+                saveButton.disabled = true;
+
+            }
+        );
+
+
+        // 頁面開啟時自動載入
+
+        loadPlayers(previousPlayer);
+
+    </script>
 
 </body>
 

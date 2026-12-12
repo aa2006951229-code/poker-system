@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>撲克資料庫管理系統</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2>♠ POKER SYSTEM</h2>
+
+        <div>
+            <a href="/">首頁</a>　
+            <a href="/players">玩家資料</a>　
+            <a href="/hands">牌局紀錄</a>　
+            <a href="/actions">玩家行動</a>　
+            <a href="/ev">EV 分析</a>
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <h1>撲克資料庫管理系統</h1>
+
+        <p style="text-align:center; color:#9aafa3;">
+            POKER DATABASE MANAGEMENT SYSTEM
+        </p>
+
+        <p style="text-align:center;">
+            整合玩家、牌局、行動紀錄與期望值分析
+        </p>
+
+        <div class="dashboard">
+
+            <div class="card">
+
+                <div style="font-size:48px;">👤</div>
+
+                <h2>玩家資料管理</h2>
+
+                <p>PLAYERS</p>
+
+                <p>新增、修改及管理玩家資料</p>
+
+                <a href="/players" class="btn">
+                    進入系統 →
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <div style="font-size:48px;">♠</div>
+
+                <h2>牌局紀錄管理</h2>
+
+                <p>HANDS</p>
+
+                <p>管理比賽及歷史牌局紀錄</p>
+
+                <a href="/hands" class="btn">
+                    進入系統 →
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <div style="font-size:48px;">♣</div>
+
+                <h2>玩家行動紀錄</h2>
+
+                <p>ACTIONS</p>
+
+                <p>記錄玩家下注與各輪行動</p>
+
+                <a href="/actions" class="btn">
+                    進入系統 →
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <div style="font-size:48px;">📊</div>
+
+                <h2>EV 期望值分析</h2>
+
+                <p>ANALYTICS</p>
+
+                <p>計算及分析決策期望值</p>
+
+                <a href="/ev" class="btn">
+                    進入系統 →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        POKER SYSTEM | Cloud Database Management
+
+        <p>Powered by Flask & Supabase</p>
+
+    </footer>
+
+</body>
+
+</html>

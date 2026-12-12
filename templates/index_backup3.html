@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>POKER ANALYTICS PRO</title>
+
+    <!-- 網站 CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- 免費專業圖示 -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- 左側導覽列 -->
+    <aside class="sidebar">
+
+        <div class="brand">♠ POKER</div>
+
+        <div class="brand-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-label">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="nav-link active">
+            <i class="bi bi-grid-1x2"></i>
+            系統總覽
+        </a>
+
+        <a href="/players" class="nav-link">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
+
+        <a href="/hands" class="nav-link">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
+
+        <a href="/actions" class="nav-link">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
+
+        <a href="/ev" class="nav-link">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
+
+        <div class="sidebar-bottom">
+            <i class="bi bi-database"></i>
+            Cloud Database
+            <br>
+            <small>Powered by Supabase</small>
+        </div>
+
+    </aside>
+
+
+    <!-- 主要內容 -->
+    <main class="main-content">
+
+        <!-- 頂部資訊 -->
+        <div class="topbar">
+
+            <span>WORKSPACE / OVERVIEW</span>
+
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+        </div>
+
+
+        <!-- 首頁主視覺 -->
+        <section class="hero">
+
+            <div>
+
+                <div class="hero-label">
+                    POKER INTELLIGENCE
+                </div>
+
+                <h1>撲克數據管理中心</h1>
+
+                <p>
+                    掌握每一場牌局，分析每一次決策。
+                </p>
+
+                <p>
+                    整合玩家資訊、牌局紀錄、
+                    行動分析與期望值計算。
+                </p>
+
+                <a href="/hands" class="btn">
+                    探索牌局紀錄
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- 撲克牌裝飾 -->
+            <div class="hero-art">
+
+                <div class="playing-card">
+                    K
+                    <span class="card-suit">♣</span>
+                </div>
+
+                <div class="playing-card">
+                    A
+                    <span class="card-suit">♠</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 統計卡片 -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="stat-label">
+                    玩家總數
+                </div>
+
+                <div class="stat-value">
+                    {{ player_count | default('—') }}
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-stack"></i>
+                </div>
+
+                <div class="stat-label">
+                    牌局總數
+                </div>
+
+                <div class="stat-value">
+                    {{ hand_count | default('—') }}
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div class="stat-label">
+                    行動紀錄
+                </div>
+
+                <div class="stat-value">
+                    {{ action_count | default('—') }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EV 分析區 -->
+        <section class="chart-panel">
+
+            <div class="chart-header">
+
+                <h2>
+                    <i class="bi bi-graph-up-arrow"></i>
+                    EV 數據分析
+                </h2>
+
+                <span>PERFORMANCE ANALYTICS</span>
+
+            </div>
+
+            <div style="
+                min-height:200px;
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                border:1px dashed #303e33;
+                border-radius:12px;
+                background:#101a14;
+                color:#8b9b91;
+            ">
+
+                <i class="bi bi-bar-chart-line"
+                   style="font-size:45px;
+                          color:#dfbd72;">
+                </i>
+
+                <p>等待串接分析資料</p>
+
+                <a href="/ev" class="btn">
+                    前往 EV 分析
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- 快速功能入口 -->
+        <div class="chart-header">
+
+            <h2>快速功能入口</h2>
+
+            <span>QUICK ACCESS</span>
+
+        </div>
+
+        <section class="quick-grid">
+
+            <a href="/players" class="quick-card">
+
+                <div class="quick-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div>
+                    <h3>玩家資料管理</h3>
+                    <p>PLAYER MANAGEMENT</p>
+                </div>
+
+                <i class="bi bi-chevron-right quick-arrow"></i>
+
+            </a>
+
+
+            <a href="/hands" class="quick-card">
+
+                <div class="quick-icon">
+                    <i class="bi bi-stack"></i>
+                </div>
+
+                <div>
+                    <h3>牌局紀錄管理</h3>
+                    <p>HAND MANAGEMENT</p>
+                </div>
+
+                <i class="bi bi-chevron-right quick-arrow"></i>
+
+            </a>
+
+
+            <a href="/actions" class="quick-card">
+
+                <div class="quick-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div>
+                    <h3>玩家行動紀錄</h3>
+                    <p>ACTION MANAGEMENT</p>
+                </div>
+
+                <i class="bi bi-chevron-right quick-arrow"></i>
+
+            </a>
+
+
+            <a href="/ev" class="quick-card">
+
+                <div class="quick-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div>
+                    <h3>EV 期望值分析</h3>
+                    <p>EXPECTED VALUE ANALYTICS</p>
+                </div>
+
+                <i class="bi bi-chevron-right quick-arrow"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- 頁尾 -->
+        <footer>
+
+            POKER ANALYTICS PRO © 2026
+
+            <br>
+
+            Powered by Python · Flask · Supabase
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

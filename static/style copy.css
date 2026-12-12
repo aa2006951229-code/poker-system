@@ -1,0 +1,269 @@
+
+/* 全站基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d4af37;
+    --green: #1b3027;
+    --dark: #101a16;
+    --border: #365447;
+    --text: #f1f5f2;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: linear-gradient(135deg, #101a16, #173b2b);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* 網頁標題 */
+h1, h2, h3 {
+    color: var(--gold);
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+/* 主要內容 */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #00000040;
+}
+
+/* 導覽列 */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: #0c1510;
+    border-bottom: 2px solid var(--gold);
+    border-radius: 10px;
+}
+
+.navbar a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+/* 首頁功能卡片 */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 25px #00000050;
+}
+
+.card h2 {
+    color: var(--gold);
+}
+
+/* 資料表格 */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--green);
+    margin: 25px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #234b37;
+    color: var(--gold);
+    padding: 16px;
+    text-align: center;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: #172a21;
+}
+
+tr:hover {
+    background: #294536;
+}
+
+/* 按鈕 */
+button,
+input[type="submit"],
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #101a16;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+.btn-add {
+    background: #238b57;
+    color: white;
+}
+
+.btn-edit {
+    background: #d4af37;
+    color: #101a16;
+}
+
+.btn-delete {
+    background: #b83b3b;
+    color: white;
+}
+
+.btn-back {
+    background: #40594b;
+    color: white;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+/* 新增及修改表單 */
+form {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #101a16;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+/* EV 分析結果 */
+.result {
+    background: #172a21;
+    border: 1px solid var(--gold);
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.positive {
+    color: #4ade80;
+}
+
+.negative {
+    color: #f87171;
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    color: #9aafa3;
+    padding: 30px;
+    font-size: 13px;
+}
+
+/* 手機自適應排版 */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+    }
+}

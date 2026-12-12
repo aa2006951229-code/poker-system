@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EV分析</title>
+</head>
+<body>
+
+<h1>EV 計算器</h1>
+
+<form method="POST">
+
+    底池(Pot Size)：<br>
+    <input type="number" name="pot_size" required>
+
+    <br><br>
+
+    跟注金額(Call Amount)：<br>
+    <input type="number" name="call_amount" required>
+
+    <br><br>
+
+    勝率(Equity %)：<br>
+    <input type="number" step="0.01" name="equity" required>
+
+    <br><br>
+
+    <input type="submit" value="開始計算">
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h2>計算結果</h2>
+
+<p>Pot Odds：{{ result.pot_odds }} %</p>
+
+<p>EV：{{ result.ev }}</p>
+
+{% endif %}
+
+<br>
+
+<a href="/">回首頁</a>
+
+</body>
+</html>

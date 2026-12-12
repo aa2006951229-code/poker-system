@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>新增參與玩家 | POKER</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0d1210;
+            color: #f0e6cc;
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background: #101c15;
+            padding: 30px 18px;
+            border-right: 1px solid #303d34;
+            overflow-y: auto;
+        }
+
+        .logo {
+            color: #dfbd72;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #94a89c;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            margin-bottom: 55px;
+        }
+
+        .nav-title {
+            color: #94a89c;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 14px;
+            margin-bottom: 10px;
+            color: #94a89c;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #30372a;
+            color: #dfbd72;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid #dfbd72;
+        }
+
+        .cloud {
+            color: #68bc98;
+            font-size: 13px;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #303d34;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .breadcrumb {
+            color: #94a89c;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                120deg, #193629, #122018
+            );
+            border: 1px solid #344a3c;
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #dfbd72;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            color: #f0e6cc;
+            font-size: 34px;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            color: #a2b6a8;
+            line-height: 1.8;
+        }
+
+        .form-panel {
+            background: #161f19;
+            border: 1px solid #303c33;
+            border-radius: 22px;
+            padding: 35px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #35453a;
+            margin-bottom: 30px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            color: #f0e6cc;
+            font-size: 23px;
+        }
+
+        .new-badge {
+            background: #30372a;
+            color: #dfbd72;
+            border: 1px solid #61583a;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .cloud-notice {
+            background: #193126;
+            border: 1px solid #365846;
+            color: #68bc98;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .error-message {
+            background: #392326;
+            border: 1px solid #684044;
+            color: #ed9696;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-body {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #dfbd72;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            background: #101b15;
+            color: #f0e6cc;
+            border: 1px solid #35453a;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #dfbd72;
+            box-shadow: 0 0 0 3px #dfbd7215;
+        }
+
+        .form-group small {
+            display: block;
+            color: #94a89c;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card-section {
+            padding: 25px;
+            background: #101b15;
+            border: 1px solid #35453a;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card-section h3 {
+            color: #dfbd72;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .card-preview {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .playing-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 85px;
+            height: 115px;
+            background: linear-gradient(
+                135deg, #fff8e6, #d8c9a6
+            );
+            color: #14251b;
+            border-radius: 12px;
+            font-size: 30px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px #0005;
+        }
+
+        .playing-card:first-child {
+            transform: rotate(-7deg);
+        }
+
+        .playing-card:last-child {
+            transform: rotate(7deg);
+        }
+
+        .playing-card.red {
+            color: #b83b3b;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 25px;
+            border-top: 1px solid #35453a;
+        }
+
+        .btn-back {
+            background: #28352b;
+            color: #a2b6a8;
+            padding: 15px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid #35453a;
+        }
+
+        .btn-save {
+            background: linear-gradient(
+                135deg, #dfbd72, #b99a55
+            );
+            color: #111a13;
+            padding: 16px 25px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px #dfbd7230;
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .logo-subtitle {
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-flex;
+                padding: 10px;
+            }
+
+            .cloud {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .form-panel {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- 左側導覽列 -->
+
+    <aside class="sidebar">
+
+        <div class="logo">♠ POKER</div>
+
+        <div class="logo-subtitle">
+            ANALYTICS PRO
+        </div>
+
+        <div class="nav-title">
+            WORKSPACE
+        </div>
+
+        <a href="/">
+            <i class="bi bi-grid"></i>
+            系統總覽
+        </a>
+
+        <a href="/players">
+            <i class="bi bi-people"></i>
+            玩家資料管理
+        </a>
+
+        <a href="/hands">
+            <i class="bi bi-stack"></i>
+            牌局紀錄管理
+        </a>
+
+        <a href="/player_hands" class="active">
+            <i class="bi bi-person-check"></i>
+            牌局參與玩家
+        </a>
+
+        <a href="/actions">
+            <i class="bi bi-activity"></i>
+            玩家行動紀錄
+        </a>
+
+        <a href="/ev">
+            <i class="bi bi-graph-up-arrow"></i>
+            EV 期望值分析
+        </a>
+
+        <div class="cloud">
+            <i class="bi bi-database"></i>
+            Cloud Database
+
+            <p>Powered by Supabase</p>
+        </div>
+
+    </aside>
+
+
+    <!-- 主要內容 -->
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            WORKSPACE / NEW PARTICIPATION
+        </div>
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                PLAYER PARTICIPATION
+            </div>
+
+            <h1>新增牌局參與玩家</h1>
+
+            <p>
+                建立牌局與玩家之間的關聯，
+                管理座位、起始籌碼及手牌資訊。
+            </p>
+
+        </section>
+
+
+        <section class="form-panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    <i class="bi bi-person-plus"></i>
+                    建立參與資料
+                </h2>
+
+                <span class="new-badge">
+                    NEW RECORD
+                </span>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="error-message">
+
+                <i class="bi bi-exclamation-circle"></i>
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="cloud-notice">
+
+                <i class="bi bi-cloud-check"></i>
+
+                新增成功後，資料將同步儲存至
+                Supabase 雲端資料庫。
+
+            </div>
+
+
+            <form method="POST"
+                  action="/add_player_hand"
+                  class="form-body">
+
+
+                <!-- 選擇牌局 -->
+
+                <div class="form-group">
+
+                    <label for="hand_id">
+
+                        <i class="bi bi-stack"></i>
+                        關聯牌局
+
+                    </label>
+
+                    <select name="hand_id"
+                            id="hand_id"
+                            required>
+
+                        <option value="">
+                            請選擇牌局
+                        </option>
+
+                        {% for h in hands %}
+
+                        <option value="{{ h.hand_id }}"
+                            {% if request.form.get('hand_id') == h.hand_id|string %}selected{% endif %}>
+
+                            牌局 #{{ h.hand_id }}
+                            — 盲注 {{ h.blind_level }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- 選擇玩家 -->
+
+                <div class="form-group">
+
+                    <label for="player_id">
+
+                        <i class="bi bi-person"></i>
+                        參與玩家
+
+                    </label>
+
+                    <select name="player_id"
+                            id="player_id"
+                            required>
+
+                        <option value="">
+                            請選擇玩家
+                        </option>
+
+                        {% for p in players %}
+
+                        <option value="{{ p.player_id }}"
+                            {% if request.form.get('player_id') == p.player_id|string %}selected{% endif %}>
+
+                            玩家 #{{ p.player_id }}
+                            — {{ p.player_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small>
+                        同一位玩家不可重複加入同一場牌局。
+                    </small>
+
+                </div>
+
+
+                <!-- 座位與籌碼 -->
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="seat_number">
+
+                            <i class="bi bi-person-workspace"></i>
+                            座位號碼
+
+                        </label>
+
+                        <input type="number"
+                               id="seat_number"
+                               name="seat_number"
+                               min="1"
+                               max="32767"
+                               step="1"
+                               value="{{ request.form.get('seat_number', '') }}"
+                               placeholder="例如：4">
+
+                        <small>可留空。</small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="starting_stack">
+
+                            <i class="bi bi-coin"></i>
+                            起始籌碼
+
+                        </label>
+
+                        <input type="number"
+                               id="starting_stack"
+                               name="starting_stack"
+                               min="0"
+                               step="0.01"
+                               value="{{ request.form.get('starting_stack', '1000') }}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 撲克牌選擇 -->
+
+                <div class="card-section">
+
+                    <h3>
+                        <i class="bi bi-suit-spade"></i>
+                        手牌資訊
+                    </h3>
+
+                    <div class="card-preview">
+
+                        <div class="playing-card"
+                             id="preview1">
+                            ?
+                        </div>
+
+                        <div class="playing-card"
+                             id="preview2">
+                            ?
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        {% for n in [1, 2] %}
+
+                        <div class="form-group">
+
+                            <label for="hole_card_{{ n }}">
+
+                                第 {{ n }} 張手牌
+
+                            </label>
+
+                            <select
+                                name="hole_card_{{ n }}"
+                                id="hole_card_{{ n }}"
+                                onchange="updateCard({{ n }})">
+
+                                <option value="">
+                                    未知／不指定
+                                </option>
+
+                                {% for suit, symbol in [
+                                    ('S', '♠'),
+                                    ('H', '♥'),
+                                    ('D', '♦'),
+                                    ('C', '♣')
+                                ] %}
+
+                                <optgroup label="{{ symbol }}">
+
+                                    {% for rank in [
+                                        'A','K','Q','J','T',
+                                        '9','8','7','6',
+                                        '5','4','3','2'
+                                    ] %}
+
+                                    {% set card = rank ~ suit %}
+
+                                    <option value="{{ card }}"
+                                        {% if request.form.get('hole_card_' ~ n) == card %}selected{% endif %}>
+
+                                        {{ '10' if rank == 'T' else rank }}{{ symbol }}
+
+                                    </option>
+
+                                    {% endfor %}
+
+                                </optgroup>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- 操作按鈕 -->
+
+                <div class="form-actions">
+
+                    <a href="/player_hands"
+                       class="btn-back">
+
+                        <i class="bi bi-arrow-left"></i>
+                        返回列表
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn-save">
+
+                        <i class="bi bi-check-circle"></i>
+                        儲存參與紀錄
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        function updateCard(number) {
+
+            const select = document.getElementById(
+                "hole_card_" + number
+            );
+
+            const preview = document.getElementById(
+                "preview" + number
+            );
+
+            const value = select.value;
+
+            const suits = {
+                S: "♠",
+                H: "♥",
+                D: "♦",
+                C: "♣"
+            };
+
+            if (!value) {
+
+                preview.textContent = "?";
+
+                preview.classList.remove("red");
+
+                return;
+
+            }
+
+            const suit = value.slice(-1);
+
+            let rank = value.slice(0, -1);
+
+            if (rank === "T") {
+                rank = "10";
+            }
+
+            preview.textContent = rank + suits[suit];
+
+            preview.classList.toggle(
+                "red",
+                suit === "H" || suit === "D"
+            );
+
+        }
+
+        updateCard(1);
+        updateCard(2);
+
+        document.querySelector("form").addEventListener(
+            "submit",
+            function(event) {
+
+                const card1 = document.getElementById(
+                    "hole_card_1"
+                ).value;
+
+                const card2 = document.getElementById(
+                    "hole_card_2"
+                ).value;
+
+                if (card1 && card1 === card2) {
+
+                    event.preventDefault();
+
+                    alert("兩張手牌不能是同一張牌！");
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
